@@ -77,6 +77,9 @@ class Base(unittest.TestCase):
     def init(self, commit=True):
         self.git("init", "-q")
         self.git("symbolic-ref", "HEAD", "refs/heads/main")
+        # no background gc/maintenance: it races with tests that damage the repository
+        self.git("config", "gc.auto", "0")
+        self.git("config", "maintenance.auto", "false")
         if commit:
             self.write("a.txt", "one\n")
             self.write("dir/b.txt", "two\n")
@@ -617,7 +620,7 @@ class HookPreBashTests(Base):
 
     def test_broken_repository_exits_0_and_says_so(self):
         self.init()
-        shutil.rmtree(self.path(".git/objects"))
+        shutil.rmtree(self.path(".git/objects"), ignore_errors=True)
         self.write(".git/HEAD", "garbage")
         out = self.hook("rm a.txt")
         self.assertIn("no snapshot was taken", out["systemMessage"])
