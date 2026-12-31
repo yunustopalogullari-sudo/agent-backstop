@@ -106,6 +106,10 @@ backstop.py presend offer.pdf --recipient Weber --expect "1.290,00" --forbid "Na
 
 Every command takes `--json`. Exit codes: 0 all right, 1 wrong usage, 2 a check failed. `ID` can be `latest`.
 
+`latest` is simply the newest snapshot. Each snapshot is taken *before* the command shown in its
+reason, so if other shell commands ran after the damage, `latest` may already contain it: run `list`
+and pick the snapshot whose reason is the command that did the damage.
+
 **Snapshots** are git commits under `refs/backstop/` in the same repository. They are written through a temporary index, so your index, stash, branches and files stay as they are. The newest 100 are kept, and an unchanged tree is not recorded twice. A restore first records the present state and prints the command that undoes it. Files made after the snapshot are left alone unless you pass `--delete-new`. In a folder without git, the files named in the command are copied to `.backstop/`.
 
 **Questions.** For a few commands a snapshot is no help, and the hook asks you first:
@@ -182,7 +186,7 @@ The placeholder scan and the pre-send check are about something else: work that 
 - **The stop check is as good as your `verify` command.** It proves that this command passed. An agent that edits the tests or `.backstop.json` can get past it.
 - **The placeholder scan is pattern matching.** It finds `[Name]`. It does not find a wrong price or a plausible invented phone number. It also reports things that are meant to be there.
 - **`presend` does not look at the page.** It cannot see cut-off text or a wrong logo. Open the file.
-- **The hooks follow Claude Code's documented hook contract only.** They have not been tested with other agents. The commands themselves need nothing but Python and git. Windows is untested.
+- **The hooks follow Claude Code's documented hook contract only.** They were run in live Claude Code sessions (version 2.1.358, non-interactive `claude -p`): snapshot before a delete, the question for a delete outside the project, and a stop check that sent a failing test back until the agent fixed it. They have not been tested with other agents or in long interactive sessions. The commands themselves need nothing but Python and git. Windows is untested.
 
 Snapshots appear in `git log --all`; use `git log --exclude='refs/backstop/*' --all` to hide them. `git push` does not send them, `git push --mirror` does.
 
