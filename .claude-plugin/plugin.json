@@ -1,0 +1,13 @@
+{
+  "name": "agent-backstop",
+  "version": "0.1.0",
+  "description": "Four mechanical checks for AI coding agents: automatic snapshot and restore around shell commands, verification before \"done\", a placeholder scan, and a pre-send check for files.",
+  "author": {
+    "name": "Yunus Emre Topaloğulları",
+    "url": "https://github.com/yunustopalogullari-sudo"
+  },
+  "homepage": "https://github.com/yunustopalogullari-sudo/agent-backstop",
+  "repository": "https://github.com/yunustopalogullari-sudo/agent-backstop",
+  "license": "MIT",
+  "keywords": ["hooks", "snapshot", "restore", "undo", "verification", "placeholder", "pre-send", "safety"]
+}

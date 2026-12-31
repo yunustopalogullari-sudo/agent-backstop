@@ -1,0 +1,18 @@
+{
+  "name": "agent-backstop",
+  "owner": {
+    "name": "Yunus Emre Topaloğulları",
+    "url": "https://github.com/yunustopalogullari-sudo"
+  },
+  "metadata": {
+    "description": "Mechanical checks for the mistakes AI coding agents make most often.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "agent-backstop",
+      "description": "Snapshot and restore around shell commands, verification before \"done\", a placeholder scan, and a pre-send check.",
+      "source": "./"
+    }
+  ]
+}

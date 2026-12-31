@@ -1,0 +1,37 @@
+name: False alarm
+description: The scan reported normal text, or you were asked about a harmless command.
+labels: ["false alarm"]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which check?
+      options:
+        - scan (placeholders)
+        - presend
+        - question before a shell command
+        - stop check
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Exact text or command
+      description: Replace names and secrets, but keep the shape. Include a little of what surrounds it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What agent-backstop printed
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `python3 scripts/backstop.py --version`
+    validations:
+      required: true
